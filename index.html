@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mother's Day 💐</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rose: #C2566A; --rose-light: #F5D4DA; --rose-pale: #FDF0F2;
+    --gold: #BFA05A; --cream: #FBF7F0;
+    --text-dark: #2C1A1F; --text-mid: #6B4455; --text-soft: #A07080;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; cursor: none; }
+
+  /* CURSOR */
+  #cursor {
+    position: fixed; top: 0; left: 0; width: 18px; height: 18px;
+    background: var(--rose); border-radius: 50% 0 50% 0;
+    transform: rotate(45deg) translate(-50%,-50%);
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease, background 0.3s; mix-blend-mode: multiply;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2.5rem; display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled { background: rgba(253,240,242,0.93); backdrop-filter: blur(14px); box-shadow: 0 1px 24px rgba(194,86,106,0.09); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15rem; color: var(--rose); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); transition: color 0.3s; }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(155deg, #FDF0F2 0%, #FBF7F0 55%, #F0E8D0 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 5rem 2rem 3rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -120px; right: -120px; width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(194,86,106,0.10) 0%, transparent 70%);
+    border-radius: 50%; animation: orb 7s ease-in-out infinite;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -80px; left: -80px; width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(191,160,90,0.11) 0%, transparent 70%);
+    border-radius: 50%; animation: orb 9s ease-in-out infinite reverse;
+  }
+  @keyframes orb { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+  .petal { position: absolute; font-size: 1.4rem; opacity: 0.2; animation: floatUp linear infinite; pointer-events: none; }
+  @keyframes floatUp {
+    0%   { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+    8%   { opacity: 0.22; }
+    92%  { opacity: 0.22; }
+    100% { transform: translateY(-8vh) rotate(700deg); opacity: 0; }
+  }
+
+  .hero-tag { font-family:'Lato',sans-serif; font-weight:300; font-size:0.78rem; letter-spacing:0.38em; text-transform:uppercase; color:var(--gold); margin-bottom:1.6rem; animation:fadeUp 1s ease both; }
+  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(3.8rem,10vw,7.5rem); font-weight:700; line-height:1.03; color:var(--text-dark); animation:fadeUp 1s ease 0.2s both; }
+  .hero-title em { font-style:italic; color:var(--rose); display:block; }
+  .rule { display:flex; align-items:center; gap:1rem; width:200px; margin:2rem auto; animation:fadeUp 1s ease 0.35s both; }
+  .rule::before, .rule::after { content:''; flex:1; height:1px; background:var(--gold); opacity:0.45; }
+  .rule span { color:var(--rose); font-size:1rem; }
+  .hero-sub { font-family:'Cormorant Garamond',serif; font-size:clamp(1.1rem,2.8vw,1.55rem); font-style:italic; color:var(--text-mid); max-width:540px; line-height:1.75; animation:fadeUp 1s ease 0.5s both; }
+  .hero-date { margin-top:1.4rem; font-family:'Lato',sans-serif; font-weight:300; font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--text-soft); animation:fadeUp 1s ease 0.65s both; }
+  .scroll-cue { margin-top:3.5rem; animation:fadeUp 1s ease 0.8s both; display:flex; flex-direction:column; align-items:center; gap:0.5rem; color:var(--text-soft); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; text-decoration:none; }
+  .scroll-ring { width:38px; height:38px; border:1px solid var(--rose-light); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--rose); font-size:1rem; animation:bob 2.2s ease infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ═══════════════════════════════════
+     GALLERY SECTION
+  ═══════════════════════════════════ */
+  #gallery {
+    background: #fff;
+    padding: 6rem 2rem 5rem;
+  }
+  .sec-label { font-family:'Lato',sans-serif; font-weight:300; font-size:0.74rem; letter-spacing:0.36em; text-transform:uppercase; color:var(--gold); margin-bottom:0.7rem; text-align:center; }
+  .sec-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:400; text-align:center; color:var(--text-dark); line-height:1.2; margin-bottom:0.9rem; }
+  .sec-title em { font-style:italic; color:var(--rose); }
+  .sec-lead { font-family:'Cormorant Garamond',serif; font-size:1.18rem; font-style:italic; color:var(--text-mid); text-align:center; max-width:560px; margin:0 auto 3.5rem; line-height:1.75; }
+
+  /* ── MASONRY-STYLE GRID ── */
+  .gallery-grid {
+    max-width: 1200px; margin: 0 auto;
+    columns: 3 280px; column-gap: 1.4rem;
+  }
+
+  .photo-frame {
+    break-inside: avoid;
+    margin-bottom: 1.4rem;
+    border-radius: 18px; overflow: hidden;
+    position: relative; background: var(--rose-pale);
+    cursor: zoom-in;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+    border: 1px solid var(--rose-light);
+    display: block;
+  }
+  .photo-frame:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 22px 55px rgba(194,86,106,0.18); }
+
+  .photo-frame img { width:100%; height:auto; display:block; transition:transform 0.5s; }
+  .photo-frame:hover img { transform:scale(1.04); }
+
+  /* Overlay with caption on hover */
+  .photo-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(44,26,31,0.65) 0%,transparent 50%); opacity:0; transition:opacity 0.35s; display:flex; align-items:flex-end; padding:1.4rem; pointer-events:none; }
+  .photo-frame:hover .photo-overlay { opacity:1; }
+  .photo-caption { color:white; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; line-height:1.5; }
+
+  /* Empty frame (no image added yet) */
+  .photo-frame.empty { aspect-ratio:4/5; cursor:default; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.6rem; }
+  .photo-frame.empty img { display:none; }
+  .photo-frame.empty::after { content:'🌸'; font-size:2.5rem; opacity:0.3; }
+
+  /* ── HERO FEATURE IMAGE (big single photo at top of gallery) ── */
+  .feature-frame {
+    max-width: 900px; margin: 0 auto 2.5rem;
+    border-radius: 24px; overflow: hidden;
+    position: relative; cursor: zoom-in;
+    border: 1px solid var(--rose-light);
+    transition: box-shadow 0.4s;
+    box-shadow: 0 8px 50px rgba(194,86,106,0.10);
+  }
+  .feature-frame:hover { box-shadow: 0 20px 70px rgba(194,86,106,0.20); }
+  .feature-frame img { width:100%; height:auto; display:block; max-height:600px; object-fit:cover; }
+  .feature-frame.empty { aspect-ratio:16/7; display:flex; align-items:center; justify-content:center; background:var(--rose-pale); }
+  .feature-frame.empty img { display:none; }
+  .feature-frame.empty::after { content:'🌷'; font-size:3rem; opacity:0.25; }
+  .feature-frame .photo-overlay { background:linear-gradient(to top,rgba(44,26,31,0.55) 0%,transparent 45%); }
+  .feature-frame:hover .photo-overlay { opacity:1; }
+
+  /* FOOTER */
+  footer { background:var(--text-dark); color:white; text-align:center; padding:5rem 2rem; }
+  footer h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3rem); font-weight:400; font-style:italic; color:var(--rose-light); margin-bottom:1rem; }
+  footer p { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-style:italic; color:rgba(255,255,255,0.55); max-width:420px; margin:0 auto; line-height:1.75; }
+  .footer-petals { font-size:2rem; margin-top:2.5rem; opacity:0.25; letter-spacing:0.5rem; }
+
+  /* LIGHTBOX */
+  .lightbox { position:fixed; inset:0; background:rgba(44,26,31,0.95); z-index:1000; display:none; align-items:center; justify-content:center; padding:2rem; }
+  .lightbox.open { display:flex; flex-direction:column; gap:1rem; }
+  .lightbox img { max-width:92vw; max-height:85vh; border-radius:10px; object-fit:contain; box-shadow:0 30px 80px rgba(0,0,0,0.6); }
+  .lb-close { position:absolute; top:1.5rem; right:1.5rem; width:46px; height:46px; border:1px solid rgba(255,255,255,0.2); border-radius:50%; background:transparent; color:white; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+  .lb-close:hover { background:var(--rose); border-color:var(--rose); }
+  .lb-cap { font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(255,255,255,0.65); font-size:1rem; text-align:center; }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.75s ease,transform 0.75s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  @media (max-width:640px) {
+    nav .nav-links { display:none; }
+    .gallery-grid { columns:2 160px; }
+  }
+  @media (max-width:420px) {
+    .gallery-grid { columns:1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">Meri mummy ke liye</a>
+  <ul class="nav-links">
+    <li><a href="#gallery">Memories</a></li>
+  </ul>
+</nav>
+
+<!-- PETALS -->
+<span class="petal" style="left:6%;  animation-duration:15s; animation-delay:0s">🌸</span>
+<span class="petal" style="left:20%; animation-duration:19s; animation-delay:4s">🌷</span>
+<span class="petal" style="left:38%; animation-duration:13s; animation-delay:8s">🌸</span>
+<span class="petal" style="left:60%; animation-duration:17s; animation-delay:2s">✿</span>
+<span class="petal" style="left:76%; animation-duration:21s; animation-delay:6s">🌷</span>
+<span class="petal" style="left:91%; animation-duration:14s; animation-delay:10s">🌸</span>
+
+<!-- ══════════════════════════════════════
+  HERO
+  ✏️ Edit the subtitle and date
+══════════════════════════════════════ -->
+<section class="hero" id="home">
+  <p class="hero-tag">Bhott sara pyaar ke saath &nbsp;·&nbsp; Hamesha &amp; ke liye</p>
+  <h1 class="hero-title">Happy<br><em>Mother's Day</em></h1>
+  <div class="rule"><span>✦</span></div>
+  <p class="hero-sub">Unke liye jinhone mujhe sb kuch diya.</p><!-- ✏️ EDIT -->
+  <p class="hero-date">Bhot sara pyaar</p><!-- ✏️ EDIT DATE -->
+  <a href="#gallery" class="scroll-cue">
+    <span>Aap niche dekho</span>
+    <span class="scroll-ring">↓</span>
+  </a>
+</section>
+
+<!-- ══════════════════════════════════════
+  GALLERY
+  ✏️ Replace src="" with your image path or URL
+     e.g. src="photo1.jpg"  or  src="https://..."
+  ✏️ Edit each <p class="photo-caption"> text
+  ✏️ Add or remove photo-frame blocks as needed
+══════════════════════════════════════ -->
+<section id="gallery">
+  <p class="sec-label reveal">Merii pyaari si Maa 💗</p>
+  <h2 class="sec-title reveal">Aap ho toh <em>Hum hai</em></h2>
+  <p class="sec-lead reveal">Thora niche toh dekho.</p><!-- ✏️ EDIT -->
+
+  <!-- ── FEATURE / HERO PHOTO (big one at top) ── -->
+  <div class="feature-frame reveal" onclick="openLB(this)">
+    <img src="iu.png" alt="Feature photo"><!-- ✏️ YOUR BEST PHOTO HERE -->
+    <div class="photo-overlay">
+      <p class="photo-caption">Kya hi jo lg rhi ho aap ❤️❤️</p><!-- ✏️ CAPTION -->
+    </div>
+  </div>
+
+  <!-- ── MASONRY GRID (add as many as you like) ── -->
+  <div class="gallery-grid">
+
+    <!-- PHOTO 1 ✏️ -->
+    <div class="photo-frame reveal" onclick="openLB(this)" style="transition-delay:0.05s">
+      <img src="1.png" alt="Memory 1">
+      <div class="photo-overlay"><p class="photo-caption">Kitnii pyaari si</p></div><!-- ✏️ -->
+    </div>
+
+    <!-- PHOTO 2 ✏️ -->
+    <div class="photo-frame reveal" onclick="openLB(this)" style="transition-delay:0.10s">
+      <img src="2.png" alt="Memory 2">
+      <div class="photo-overlay"><p class="photo-caption">Meri beautiful queen 👑</p></div><!-- ✏️ -->
+    </div>
+
+    <!-- PHOTO 3 ✏️ -->
+    <div class="photo-frame reveal" onclick="openLB(this)" style="transition-delay:0.15s">
+      <img src="3.png" alt="Memory 3">
+      <div class="photo-overlay"><p class="photo-caption">Kaash mummy hum bhi hote</p></div><!-- ✏️ -->
+    </div>
+
+    <!-- PHOTO 4 ✏️ -->
+    <div class="photo-frame reveal" onclick="openLB(this)" style="transition-delay:0.20s">
+      <img src="4.png" alt="Memory 4">
+      <div class="photo-overlay"><p class="photo-caption">Mummy slaying as always</p></div><!-- ✏️ -->
+    </div>
+
+    <!-- PHOTO 5 ✏️ -->
+    <div class="photo-frame reveal" onclick="openLB(this)" style="transition-delay:0.25s">
+      <img src="5.png" alt="Memory 5">
+      <div class="photo-overlay"><p class="photo-caption">Bas itni cute hone ka secret bata do</p></div><!-- ✏️ -->
+    </div>
+    <div class="photo-frame reveal" onclick="openLB(this)" style="transition-delay:0.25s">
+      <img src="6.png" alt="Memory 6">
+      <div class="photo-overlay"><p class="photo-caption">Mere pyaare se mummy papa 💖</p></div><!-- ✏️ -->
+    </div>
+
+
+    <!-- ✏️ COPY & PASTE a block above to add more photos -->
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>Happy Mother's Day 💐</h2><!-- ✏️ -->
+  <p>Aaj kl aur hamesha mummy 💗💗</p><!-- ✏️ -->
+  <div class="footer-petals">🌹 🌸 🌷</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLB()">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <img id="lb-img" src="" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, .photo-frame, .feature-frame').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.style.transform = 'rotate(45deg) translate(-50%,-50%) scale(1.9)';
+      cur.style.background = '#BFA05A';
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.style.transform = 'rotate(45deg) translate(-50%,-50%) scale(1)';
+      cur.style.background = '#C2566A';
+    });
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () =>
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60));
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.10 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Mark empty frames
+  document.querySelectorAll('.photo-frame img, .feature-frame img').forEach(img => {
+    const src = img.getAttribute('src');
+    if (!src || src.trim() === '') {
+      const frame = img.closest('.photo-frame, .feature-frame');
+      frame.classList.add('empty');
+      frame.style.cursor = 'default';
+    }
+  });
+
+  // Lightbox
+  function openLB(frame) {
+    if (frame.classList.contains('empty')) return;
+    const img = frame.querySelector('img');
+    const cap = frame.querySelector('.photo-caption');
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb-cap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLB() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lb-img').src = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+</script>
+</body>
+</html>
